@@ -66,13 +66,17 @@ with st.sidebar:
     st.markdown("---")
     
     # API Key Input with Session State
+    # Önce Streamlit Cloud secrets'tan kontrol et
     if "api_key" not in st.session_state:
-        st.session_state.api_key = ""
+        try:
+            st.session_state.api_key = st.secrets["GEMINI_API_KEY"]
+        except (KeyError, FileNotFoundError):
+            st.session_state.api_key = ""
         
     api_key_input = st.text_input(
         "Gemini API Key:", 
         value=st.session_state.api_key,
-        type="default", # Changed from password to default to fix paste issues
+        type="default",
         help="Google API Key'inizi buraya yapıştırın.",
         placeholder="AIzaSy..."
     )
